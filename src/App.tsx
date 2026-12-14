@@ -133,21 +133,8 @@ export default function App() {
         {!state.finished ? (
           <section className="question-screen">
             <div className="progress-row">
-              <div className="progress-left">
-                {state.step > 0 ? (
-                  <button
-                    type="button"
-                    className="back-text-btn"
-                    onClick={handlePrev}
-                  >
-                    ← 이전
-                  </button>
-                ) : (
-                  <span className="app-label">내 소비 성향 영수증</span>
-                )}
-              </div>
               <span className="progress-count">
-                {state.step + 1} / {totalQuestions}
+                질문 {state.step + 1} / {totalQuestions}
               </span>
             </div>
 
@@ -178,6 +165,18 @@ export default function App() {
                 );
               })}
             </div>
+
+            {state.step > 0 && (
+              <div style={{ marginTop: '12px', textAlign: 'center' }}>
+                <button
+                  type="button"
+                  className="back-text-btn"
+                  onClick={handlePrev}
+                >
+                  이전 질문 다시 고르기
+                </button>
+              </div>
+            )}
           </section>
         ) : (
           <section className="result-screen">
