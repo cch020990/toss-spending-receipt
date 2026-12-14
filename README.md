@@ -3,7 +3,7 @@
 8문항 문답으로 나의 소비 스타일을 영수증 형태로 진단하는 토스 전용 비게임 미니앱입니다.
 React + Vite + TypeScript로 작성되었고, GitHub Actions에서 테스트 → 웹 번들 → `.ait` 아티팩트까지 자동으로 빌드됩니다.
 
-- 앱인토스 `appName`: `spending-receipt`
+- 앱인토스 `appName`: `my-spend-receipt` (콘솔 등록값)
 - 표시 이름(콘솔 등록값): `내 소비 성향 영수증`
 - 카테고리: 비게임
 - 기본 색상: `#3182F6` (토스 블루)
@@ -38,11 +38,14 @@ Node 20 이상에서 실행합니다.
 npm install
 npm test          # 6,561 조합 전수 테스트
 npm run build     # tsc + vite build → dist/
-npx ait build     # dist/ 를 묶어 spending-receipt.ait 생성
+npx ait build     # dist/ 를 묶어 my-spend-receipt.ait 생성
 ```
 
 `ait build`는 프로젝트 루트의 `apps-in-toss.config.ts`를 읽고, `webBundleDir`(기본 `dist`)의 산출물을 묶어
-`appName` 이름의 `.ait` 파일(`spending-receipt.ait`)을 만듭니다. 콘솔 업로드는 토스 비즈니스 콘솔 > 개발자 센터에서 진행합니다.
+`appName` 이름의 `.ait` 파일(`my-spend-receipt.ait`)을 만듭니다. 콘솔 업로드는 토스 비즈니스 콘솔 > 개발자 센터에서 진행합니다.
+
+> ⚠️ `.github/workflows/build-ait.yml`에는 아직 이전 파일명(`spending-receipt.ait`)이 하드코딩되어 있습니다.
+> CI가 그대로 실패하므로, 워크플로의 `ls -la` / `upload-artifact.path` 항목을 `my-spend-receipt.ait`(또는 `*.ait`)로 바꿔 주세요.
 
 ## 🤖 GitHub Actions
 

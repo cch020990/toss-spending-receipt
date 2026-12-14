@@ -10,7 +10,7 @@ import { defineConfig } from '@apps-in-toss/web-framework/config';
  * - `brand`는 deprecated이며, 토스 블루(#3182F6)를 유지하기 위해 primaryColor만 남겨 둡니다.
  */
 export default defineConfig({
-  appName: 'spending-receipt',
+  appName: 'my-spend-receipt',
   brand: {
     primaryColor: '#3182F6',
   },
