@@ -47,13 +47,13 @@ jobs:
           echo '세이프존 60px 유지 확인'
 
       - name: Show .ait file
-        run: ls -la spending-receipt.ait
+        run: ls -la my-spend-receipt.ait
 
       - name: Upload .ait artifact
         uses: actions/upload-artifact@v4
         with:
-          name: spending-receipt-ait
-          path: spending-receipt.ait
+          name: my-spend-receipt-ait
+          path: my-spend-receipt.ait
           if-no-files-found: error
 
       - name: Upload web bundle (참고용)
