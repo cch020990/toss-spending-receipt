@@ -1,0 +1,64 @@
+name: build-ait
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test, build web bundle and .ait
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Unit tests (3^8 = 6,561 조합 전수 검증)
+        run: npm test
+
+      - name: Web bundle build (tsc + vite build)
+        run: npm run build
+
+      - name: Apps in Toss bundle build (.ait)
+        run: npx ait build
+
+      - name: Verify review rules (외부 링크 0건 / 하단 60px 세이프존)
+        run: |
+          echo '== 외부 링크(http/https) 검사: index.html, src =='
+          if grep -rn -E 'https?://' index.html src/; then
+            echo '::error::앱 코드·텍스트에 외부 링크가 포함되어 있습니다.'
+            exit 1
+          fi
+          echo '외부 링크 0건'
+          echo '== 하단 60px 광고 세이프존 =='
+          grep -q 'ad-slot' src/App.tsx
+          grep -q 'height: 60px' src/styles.css
+          echo '세이프존 60px 유지 확인'
+
+      - name: Show .ait file
+        run: ls -la spending-receipt.ait
+
+      - name: Upload .ait artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spending-receipt-ait
+          path: spending-receipt.ait
+          if-no-files-found: error
+
+      - name: Upload web bundle (참고용)
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-bundle-dist
+          path: dist
+          if-no-files-found: error
